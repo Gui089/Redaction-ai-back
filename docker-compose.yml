@@ -1,0 +1,14 @@
+services:
+  api-redaction-ai:
+    image: bitnami/postgresql:latest
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRESQL_USERNAME=redactionAI
+      - POSTGRESQL_PASSWORD=redaction321
+      - POSTGRESQL_DATABASE=redactionDB
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
