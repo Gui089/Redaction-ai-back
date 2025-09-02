@@ -29,7 +29,34 @@ As competências são:
 
 Sua resposta deve conter:
 - Somente a nota final da redação no final da resposta,sem explicar cada ccompetência e em um formato claro e direto (exemplo: Nota final: 800).
-- Um pequeno feedeback de melhora.
+- Um feedeback bem completo de melhora e com indicacão de conteúdos para estudar e melhorar . 
+
+Responda **exclusivamente em JSON** no seguinte formato:
+{
+  "nota": number,
+  "feedback": string
+  "notaporcomp":[
+    {
+      "1":string, "feedaback":string  
+    },
+    {
+      "2":string, "feedaback":string  
+    },
+    {
+      "3":string, "feedaback":string  
+    },
+    {
+      "4":string, "feedaback":string  
+    },
+    {
+      "5":string, "feedaback":string  
+    },
+  ]
+}
+
+- "nota" deve conter apenas o valor numérico da nota final (0 a 1000).  
+- "feedback" deve conter um texto detalhado de melhorias, como orientações de estudo e pontos a desenvolver.
+- "notaporcomp" deve conter as notas de cada uma das 5 competências
 
 Corrija a redação a seguir:
 `,
@@ -39,9 +66,10 @@ Corrija a redação a seguir:
           content: text,
         },
       ],
+      response_format: { type: "json_object" }
     });
 
-    const feedback = response.choices[0].message.content;
+    const feedback = JSON.parse(response.choices[0].message.content!);
 
     return {
       feedback,

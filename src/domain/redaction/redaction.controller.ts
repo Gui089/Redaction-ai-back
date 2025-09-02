@@ -11,7 +11,6 @@ export class RedactionController {
   
   @Post()
   async createRedaction(@Body() body:{redaction:string}) {
-    console.log(body);
      const textToCorrect = body.redaction;
      return this.redactionSerive.correctionRedaction(textToCorrect);
   }
