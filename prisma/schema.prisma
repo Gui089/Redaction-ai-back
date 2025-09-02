@@ -19,6 +19,7 @@ model User {
   name       String
   email      String       @unique
   password   String
+  credits    Int?
   redactions Redactions[]
   createdAt  DateTime     @default(now())
   updatedAt  DateTime     @updatedAt
